@@ -1,20 +1,16 @@
-Product API with Image Upload (Express + MongoDB + Cloudinary)
+# Product API with Image Upload (Express + MongoDB + Cloudinary)
 
 This project is a RESTful API built with Node.js + Express that allows you to:
 
 📦 Create and retrieve products stored in MongoDB
 
-🖼️ Upload product images:
-
-Locally to the server
-
-Or to Cloudinary (cloud image hosting)
+🖼️ Upload product images: Locally to the server Or to Cloudinary (cloud image hosting)
 
 🔗 Store image URLs or paths in the product database
 
 ❌ Handle errors using custom error classes
 
-🚀 Features
+## 🚀 Features
 
 Create products with name, price, and image
 
@@ -26,7 +22,7 @@ Centralized error handling
 
 Clean MVC project structure
 
-📁 Project Structure
+## 📁 Project Structure
 .
 ├── controllers/
 │   ├── productController.js      # Create & get products
@@ -44,19 +40,19 @@ Clean MVC project structure
 ├── .env                          # Environment variables
 └── package.json
 
-🧪 API Endpoints
-📌 Create Product
-POST /api/v1/products
+## 🧪 API Endpoints
+### 📌 Create Product POST /api/v1/products
 
 Request Body (JSON)
+``` json
 {
   "name": "Running Shoes",
   "price": 89.99,
   "image": "https://res.cloudinary.com/your-cloud/image/upload/file-upload/shoes.jpg"
 }
+```
 
-📌 Get All Products
-GET /api/v1/products
+### 📌 Get All Products GET /api/v1/products
 
 Response
 {
@@ -70,8 +66,7 @@ Response
   ]
 }
 
-📌 Upload Product Image (Cloudinary)
-POST /api/v1/products/uploads
+### 📌 Upload Product Image (Cloudinary) POST /api/v1/products/uploads
 
 Form‑Data
 Key	Type	Value
@@ -83,18 +78,13 @@ Response
   }
 }
 
-📌 Upload Product Image (Local)
-
-Images are saved to:
-
-/public/uploads
-
+📌 Upload Product Image (Local): Images are saved to: /public/uploads
 
 Accessible via:
 
 http://localhost:5000/uploads/image.jpg
 
-🛠️ Tech Stack
+## 🛠️ Tech Stack
 
 Node.js
 
@@ -110,7 +100,7 @@ http-status-codes
 
 dotenv
 
-🔧 Installation & Setup
+### 🔧 Installation & Setup
 1️⃣ Clone the repository
 git clone https://github.com/yourusername/product-api.git
 cd product-api
@@ -129,11 +119,9 @@ CLOUDINARY_API_SECRET=your_api_secret
 npm run dev
 
 
-Server runs at:
+Server runs at: http://localhost:5000
 
-http://localhost:5000
-
-🧠 How Image Upload Works (Cloudinary)
+## 🧠 How Image Upload Works (Cloudinary)
 
 Client uploads image using form-data
 
@@ -157,7 +145,7 @@ URL is stored in MongoDB as image field
 
 The image field stores a path or Cloudinary URL, not the image file itself.
 
-🧹 Error Handling
+## 🧹 Error Handling
 
 Custom error classes are used:
 
@@ -168,6 +156,13 @@ NotFoundError
 UnauthenticatedError
 
 All errors are centralized and returned with proper HTTP status codes.
+
+
+
+
+
+
+
 
 
 // 这行代码的作用相当于：监听所有的 GET 请求，如果请求的 URL 路径刚好和 public 文件夹里某个文件的路径一致，就把文件发回去。
