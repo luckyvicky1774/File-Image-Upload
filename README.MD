@@ -55,6 +55,7 @@ Request Body (JSON)
 ### 📌 Get All Products GET /api/v1/products
 
 Response
+``` json
 {
   "products": [
     {
@@ -65,6 +66,7 @@ Response
     }
   ]
 }
+``` 
 
 ### 📌 Upload Product Image (Cloudinary) POST /api/v1/products/uploads
 
@@ -72,11 +74,13 @@ Form‑Data
 Key	Type	Value
 image	File	jpg / png
 Response
+``` json
 {
   "image": {
     "src": "https://res.cloudinary.com/your-cloud/image/upload/file-upload/image.jpg"
   }
 }
+``` 
 
 📌 Upload Product Image (Local): Images are saved to: /public/uploads
 
@@ -136,11 +140,13 @@ Cloudinary secure_url is returned to client
 URL is stored in MongoDB as image field
 
 📦 Product Model
+``` json
 {
   name: String,
   price: Number,
   image: String
 }
+``` 
 
 
 The image field stores a path or Cloudinary URL, not the image file itself.
